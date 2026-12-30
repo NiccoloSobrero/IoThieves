@@ -10,10 +10,8 @@ namespace AI
             private SuspiciousState suspiciousState;
             private PatrolState patrolState;
             private DeviceHackedState deviceHackedState;
-            private NoiseHeardState noiseHeardState;
             private PathCyclingState pathCyclingState; 
             private StunnedState stunnedState;
-            private GoToDestination goToDestination;
             private BackToPreviousPosition _backToPreviousPosition;
             public StateFactory(AIController controller)
             {
@@ -21,10 +19,8 @@ namespace AI
                 suspiciousState = new SuspiciousState(controller);
                 patrolState = new PatrolState(controller);
                 deviceHackedState = new DeviceHackedState(controller);
-                noiseHeardState =  new NoiseHeardState(controller);
                 pathCyclingState = new PathCyclingState(controller) ; 
                 stunnedState = new StunnedState(controller);
-                goToDestination = new GoToDestination(controller);
                 _backToPreviousPosition = new BackToPreviousPosition(controller);
             }
             
@@ -37,10 +33,8 @@ namespace AI
                     case AINames.Suspicious : return suspiciousState;
                     case AINames.Patrol: return patrolState;
                     case AINames.DeviceHacked: return deviceHackedState;
-                    case AINames.NoiseHeardState : return noiseHeardState;
                     case AINames.PathCycling : return pathCyclingState;
                     case AINames.StunnedState : return stunnedState;
-                    case AINames.GoToDestination: return goToDestination;
                     case AINames.BackToPosition: return _backToPreviousPosition;
                     default: throw new ArgumentException($"Invalid state name: {stateName}.");
                 }

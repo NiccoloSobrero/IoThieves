@@ -54,13 +54,14 @@ namespace Managers
         {
             EventsManager.OnPlayLevel.AddListener(PlayLevel);
             EventsManager.OnEnterLevelSelection.AddListener(EnterLevelSelection);
-            EventsManager.OnSaveGame.AddListener(SaveGame);
             EventsManager.OnPauseGame.AddListener(PauseGame);
             EventsManager.OnResumeGame.AddListener(ResumeGame);
             EventsManager.OnQuitGame.AddListener(QuitGame);
             EventsManager.OnOptionsClicked.AddListener(OpenOptions);
             EventsManager.OnRestartGame.AddListener(RestartGame);
             EventsManager.OnGameOverTriggered.AddListener(GameOver);
+            EventsManager.OnEndLevel.AddListener(PauseGame);
+            EventsManager.OnGameCompleted.AddListener(PauseGame);
             EventsManager.OnNextLevel.AddListener(GoToNextLevel);
             EventsManager.OnBackToMainMenu.AddListener(GoToMainMenu);
         }
@@ -69,19 +70,21 @@ namespace Managers
         {
             EventsManager.OnPlayLevel.RemoveListener(PlayLevel);
             EventsManager.OnEnterLevelSelection.RemoveListener(EnterLevelSelection);
-            EventsManager.OnSaveGame.RemoveListener(SaveGame);
             EventsManager.OnPauseGame.RemoveListener(PauseGame);
             EventsManager.OnResumeGame.RemoveListener(ResumeGame);
             EventsManager.OnQuitGame.RemoveListener(QuitGame);
             EventsManager.OnOptionsClicked.RemoveListener(OpenOptions);
             EventsManager.OnRestartGame.RemoveListener(RestartGame);
             EventsManager.OnGameOverTriggered.RemoveListener(GameOver);
+            EventsManager.OnEndLevel.RemoveListener(PauseGame);
+            EventsManager.OnGameCompleted.RemoveListener(PauseGame);
             EventsManager.OnNextLevel.RemoveListener(GoToNextLevel);
             EventsManager.OnBackToMainMenu.RemoveListener(GoToMainMenu);
         }
 
         private void PlayLevel(Level level)
         {
+            Time.timeScale = 1f;
             currentLevel = level;
             
             switch (level)
@@ -110,12 +113,6 @@ namespace Managers
             LevelSelectorManager.EnterLevelSelection();
         }
 
-        private void SaveGame()
-        {
-            // useful if we want to show some loading screen or some feedback to the player
-            // print("Saving Game");
-        }
-    
         private void PauseGame()
         {
             Time.timeScale = 0f;

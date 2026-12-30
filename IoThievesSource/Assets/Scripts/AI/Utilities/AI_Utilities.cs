@@ -71,10 +71,8 @@ namespace AI
                 case SuspiciousState : return AINames.Suspicious;
                 case IdleState : return AINames.Idle;
                 case DeviceHackedState : return AINames.DeviceHacked;
-                case NoiseHeardState : return AINames.NoiseHeardState;
                 case PathCyclingState : return AINames.PathCycling;
                 case StunnedState :  return AINames.StunnedState;
-                case GoToDestination : return AINames.GoToDestination;
                 case BackToPreviousPosition : return AINames.BackToPosition;
                 case null : return AINames.NULL;
                 default : return AINames.NAME_NOT_FOUND;

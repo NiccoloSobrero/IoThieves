@@ -66,7 +66,7 @@ namespace AI.AI_States
             bool isWalkable;
             try
             {
-                isWalkable = Npc.WalkableArea.IsWalkable(destination);
+                isWalkable = Npc.WalkableArea == null || Npc.WalkableArea.IsWalkable(destination);
             }
             catch (Exception)
             {

@@ -14,16 +14,6 @@ namespace Events
         #endregion
         
         
-        #region Save and Load Events
-        
-        public static readonly UnityEvent<string> OnGameSaved = new();
-        public static readonly UnityEvent<string> OnGameLoaded = new();
-        public static readonly UnityEvent<string> OnGameSaveError = new();
-        public static readonly UnityEvent<string> OnGameLoadError = new();
-        
-        #endregion
-        
-        
         #region Minigames
 
         public static readonly UnityEvent<string> OnClickDecryptPassword = new();
@@ -36,7 +26,6 @@ namespace Events
         public static readonly UnityEvent<bool> OnBackToMainMenu = new();
         public static readonly UnityEvent OnEnterLevelSelection = new();
         public static readonly UnityEvent OnLevelSelectionEntered = new();
-        public static readonly UnityEvent OnSaveGame = new();
         public static readonly UnityEvent OnPauseGame = new();
         public static readonly UnityEvent OnResumeGame = new();
         public static readonly UnityEvent OnQuitGame = new();

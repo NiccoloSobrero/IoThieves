@@ -159,12 +159,12 @@ namespace Interactables.ThrowableDistraction
         private void SetCollisionMask()
         {
             int layer = _heldThrowable.gameObject.layer;
+            _throwableCollisionMask = 0;
 
             for (int i = 0; i < 32; i++)
             {
                 if (!Physics.GetIgnoreLayerCollision(layer, i))
                 {
-                    // Add a layer to a LayerMask (magic)
                     _throwableCollisionMask |= 1 << i;
                 }
             }
@@ -173,39 +173,29 @@ namespace Interactables.ThrowableDistraction
         private void ShowTrajectory(Vector3 startPos, Vector3 initialVelocity)
         {
             lineRenderer.positionCount = steps;
-            Vector3 pos = startPos;
-            Vector3 vel = initialVelocity;
-            
-            lineRenderer.SetPosition(0, pos);
-            
+            lineRenderer.SetPosition(0, startPos);
+
+            Vector3 lastPos = startPos;
+
             for (int i = 1; i < steps; i++)
             {
-                vel += Physics.gravity * timeStep;
-                pos += vel * timeStep;
-                
-                lineRenderer.SetPosition(i, pos);
+                // Same arc the physics engine will integrate, whatever the preview's own step is
+                float t = i * timeStep;
+                Vector3 pos = startPos + initialVelocity * t + 0.5f * t * (t + Time.fixedDeltaTime) * Physics.gravity;
 
-                Vector3 lastPos = lineRenderer.GetPosition(i - 1);
-                
-                RaycastHit[] hits = new RaycastHit[2];
-                
-                Physics.RaycastNonAlloc(lastPos, (pos - lastPos).normalized, hits, (pos - lastPos).magnitude, _throwableCollisionMask);
-                
-                if (hits.Length == 0) continue;
-                
-                foreach (RaycastHit hit in hits)
+                if (Physics.Linecast(lastPos, pos, out RaycastHit hit, _throwableCollisionMask, QueryTriggerInteraction.Ignore))
                 {
-                    if (hit.collider != null && !hit.collider.isTrigger)
-                    {
-                        lineRenderer.SetPosition(i, hit.point);
-                        lineRenderer.positionCount = i + 1;
-                    
-                        impactPointObj.transform.position = hit.point;
-                        impactPointObj.SetActive(true);
-                    
-                        return;
-                    }
+                    lineRenderer.SetPosition(i, hit.point);
+                    lineRenderer.positionCount = i + 1;
+
+                    impactPointObj.transform.position = hit.point;
+                    impactPointObj.SetActive(true);
+
+                    return;
                 }
+
+                lineRenderer.SetPosition(i, pos);
+                lastPos = pos;
             }
             
             impactPointObj.SetActive(false);

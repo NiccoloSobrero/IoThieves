@@ -62,6 +62,9 @@ namespace SuspicionSystem
         
         //Added by Fede
         public EnemyAdapter EnemyAdapter { get; set; }
+        // False for enemies without an AI, and until AIController.Initialize() has run
+        public bool HasReadyAI => EnemyAdapter != null && EnemyAdapter.AIController != null
+                                  && EnemyAdapter.AIController.StateFactory != null;
         [SerializeField] private bool _pause = false;
         public bool Initializing;
         public bool Pause

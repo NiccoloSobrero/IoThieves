@@ -16,6 +16,7 @@ namespace Enemy
         {
             targetPosition.y = 0f;
             
+            StopAllCoroutines();
             StartCoroutine(MoveTowardsRoutine(targetPosition));
         }
 

@@ -20,12 +20,14 @@ namespace SuspicionSystem.States
         
         public override void Enter(AlertManager ctx)
         {
+            if (!ctx.HasReadyAI) return;
+            
             try
             {
                 AIState sus = ctx.EnemyAdapter.AIController.StateFactory.GetState(AINames.Suspicious);
                 ((SuspiciousState)sus).VerySuspicious(true);
             }
-            catch(Exception e)
+            catch(Exception)
             {
                // Debug.LogException(e); 
             }

@@ -41,7 +41,8 @@ namespace Interactables
             for (int i = 0; i < size; i++)
             {
                 AIController enemy =  _enemies[i].GetComponentInParent<AIController>();
-                if (enemy is not null)
+                // Suspicious and stunned guards refuse to go: try the next one instead of wasting the hack
+                if (enemy is not null && enemy.CurrentState is not (SuspiciousState or StunnedState))
                 {
                     print("Devo attrarre questo simpaticone");
                     DeviceHackedState hacked = (DeviceHackedState)enemy.StateFactory.GetState(AINames.DeviceHacked);

@@ -108,7 +108,7 @@ namespace AI.AI_States
                 }
 
                 Vector3 dir = _path[0].transform.position - Npc.transform.position;
-                AIUtilities.MoveTarget(Npc.transform, dir, Npc.NpcDatas.Speed);
+                AIUtilities.MoveTarget(Npc.transform, dir.normalized, Npc.NpcDatas.Speed);
                 
                 Vector3 forwardDir = Npc.transform.forward.normalized;
                 Vector3 lookDir = dir;

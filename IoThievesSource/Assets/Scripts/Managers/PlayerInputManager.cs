@@ -45,6 +45,7 @@ namespace Managers
 
         private void Start()
         {
+            if (!_isInitialized) return;
             LoadUserPreferences();
         }
 
@@ -56,6 +57,7 @@ namespace Managers
 
         private void OnEnable()
         {
+            if (!_isInitialized) return;
             _actions.Gameplay.Enable();
             _actions.Minigame.Enable();
             _actions.Dialogue.Enable();

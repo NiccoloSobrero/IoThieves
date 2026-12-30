@@ -69,12 +69,12 @@ namespace DialogueSystem
 
         private void OnEnable()
         {
-            EventsManager.OnRestartGame.AddListener(CloseDialogueWindow);
+            EventsManager.OnRestartGame.AddListener(CloseOnRestart);
         }
 
         private void OnDisable()
         {
-            EventsManager.OnRestartGame.RemoveListener(CloseDialogueWindow);
+            EventsManager.OnRestartGame.RemoveListener(CloseOnRestart);
         }
 
         public void SetDialogue(DialogueLinesScrObj dialogueLinesScrObj, 
@@ -235,6 +235,14 @@ namespace DialogueSystem
             dialogueWindow.SetActive(false);
 
             onDialogueComplete?.Invoke();
+        }
+
+        // The dialogue was interrupted, not finished: do not invoke onDialogueComplete
+        private void CloseOnRestart()
+        {
+            TryStoppingCoroutines();
+            
+            dialogueWindow.SetActive(false);
         }
     }
 }

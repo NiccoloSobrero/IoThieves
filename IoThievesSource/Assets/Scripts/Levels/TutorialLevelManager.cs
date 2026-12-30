@@ -23,7 +23,6 @@ namespace Levels
         
         [Header("Miscellaneous")]
         [SerializeField] private Transform cameraTarget;
-        [SerializeField] private EndLevelMenuController endLevelMenuController;
         [SerializeField] private LayerMask interactableLayer;
         
         [SerializeField] private LayerMask defaultLayer;

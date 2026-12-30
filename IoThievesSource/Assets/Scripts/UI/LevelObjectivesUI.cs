@@ -151,6 +151,7 @@ namespace UI
             if (_autoCloseCoroutine != null)
             {
                 StopCoroutine(_autoCloseCoroutine);
+                _autoCloseCoroutine = null;
             }
             
             _isOpened = !_isOpened;

@@ -12,6 +12,7 @@ public class TerminalPauseMenu : TerminalMenu
     protected override void OnMenuEnabled()
     {
         EventsManager.OnPauseGame.AddListener(ShowPauseMenu);
+        LoadUserInputPreferences();
         HidePauseMenu();
     }
 

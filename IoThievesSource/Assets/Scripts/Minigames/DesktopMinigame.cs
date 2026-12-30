@@ -139,8 +139,8 @@ namespace Minigames
             
             foreach (DesktopItem item in scrObj.folderItems)
             {
-                Folder folder = Instantiate(folderPrefab, parent).GetComponent<Folder>();
-                folder.Customize(item, this);
+                ClickableIcon clickableIcon = Instantiate(folderPrefab, parent).GetComponent<ClickableIcon>();
+                clickableIcon.Customize(item, this);
 
                 if (item.itemType == DesktopItemType.TargetFile)
                 {

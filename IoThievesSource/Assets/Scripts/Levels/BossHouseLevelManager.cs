@@ -332,7 +332,7 @@ namespace Levels
         private void SetUpLevelExit()
         {
             // Show dialogue
-            DialogueManager.Instance.SetDialogue(onAllSubObjectivesCompletedDialogue);
+            DialogueManager.Instance.SetDialogue(onAllSubObjectivesCompletedDialogue, PlayerInputManager.Instance.CurrentContext);
             DialogueManager.Instance.OpenDialogueWindow();
             
             // Add objective to exit level
@@ -344,9 +344,6 @@ namespace Levels
         
         private void OnInteractWithCarExit()
         {
-            // Remove previous listener
-            carExitInteractable.onInteract.RemoveListener(OnInteractWithCarExit);
-
             // Show dialogue
             DialogueManager.Instance.SetDialogue(onExitLevelDialogue);
             DialogueManager.Instance.OpenDialogueWindow();
@@ -364,6 +361,14 @@ namespace Levels
             DialogueManager.Instance.onDialogueComplete.RemoveListener(OnLevelComplete);
             
             EventsManager.OnGameCompleted?.Invoke();
+        }
+
+        protected override void RestartLevel()
+        {
+            base.RestartLevel();
+            
+            // Caught during the exit dialogue: the player has to use the car again
+            DialogueManager.Instance.onDialogueComplete.RemoveListener(OnLevelComplete);
         }
     }
 }

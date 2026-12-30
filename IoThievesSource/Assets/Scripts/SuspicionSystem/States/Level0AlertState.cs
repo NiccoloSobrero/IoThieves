@@ -20,6 +20,7 @@ namespace SuspicionSystem.States
         {
             // Debug.Log("Entered Level0AlertState");
             ctx.ShowAlertBillboard(false);
+            if (!ctx.HasReadyAI) return;
 
             try
             {
