@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{{ PRODUCT_NAME }}}</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    body { display: grid; place-items: center; }
+    /* Fills the itch.io frame and fullscreen, always 16:9 because CameraProjectionBlender reads the aspect once */
+    canvas { width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); display: block; outline: none; }
+    .loading { position: fixed; inset: 0; display: grid; place-content: center; gap: 14px; background: #000; color: #7fe3cf; font: 16px monospace; text-align: center; }
+    .loading progress { width: min(320px, 70vw); accent-color: #7fe3cf; }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="loading" class="loading"><span id="message">Loading IoThieves...</span><progress id="bar" max="1" value="0"></progress></div>
+
+  <script>
+    function fail(error) {
+      console.error(error);
+      document.getElementById("bar").hidden = true;
+      document.getElementById("message").textContent = "The game could not load. Reload the page or try another browser.";
+    }
+
+    // Unity fills in the file names, so the build folder can have any name and compression
+    const loader = document.createElement("script");
+    loader.src = "Build/{{{ LOADER_FILENAME }}}";
+    loader.onerror = () => fail("Loader not found");
+    loader.onload = () => createUnityInstance(document.getElementById("unity-canvas"), {
+      dataUrl: "Build/{{{ DATA_FILENAME }}}",
+      frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+      codeUrl: "Build/{{{ CODE_FILENAME }}}",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+    }, progress => document.getElementById("bar").value = progress)
+      .then(() => {
+        document.getElementById("loading").remove();
+        // On itch.io the game is in a frame, which gets no keys until something in it has focus
+        document.getElementById("unity-canvas").focus();
+      })
+      .catch(fail);
+    document.body.appendChild(loader);
+  </script>
+</body>
+</html>

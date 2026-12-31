@@ -377,7 +377,7 @@ namespace Levels
             
             _lastValidPosition = playerTransform.position;
             
-            EventsManager.OnFoundCodePadSolution.Invoke();
+            safeCodeMinigame.MarkSolutionFound();
             
             levelObjectivesUI.UpdateObjective(objective2);
             levelObjectivesUI.AddObjective(objective3);

@@ -42,7 +42,7 @@ namespace Minigames
 
         public void OnDrag(PointerEventData eventData)
         {
-            if (!_isDragging || window == null || _canvas == null || IsMouseOutsideScreen())
+            if (!_isDragging || window == null || _canvas == null || IsOutsideScreen(eventData.position))
             {
                 return;
             }
@@ -111,10 +111,10 @@ namespace Minigames
             return new Vector2(x, y);
         }
 
-        private bool IsMouseOutsideScreen()
+        private bool IsOutsideScreen(Vector2 position)
         {
-            return Input.mousePosition.x > Screen.width || Input.mousePosition.y > Screen.height ||
-                   Input.mousePosition.x < 0f || Input.mousePosition.y < 0f;
+            return position.x > Screen.width || position.y > Screen.height ||
+                   position.x < 0f || position.y < 0f;
         }
     }
 }

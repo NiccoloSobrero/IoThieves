@@ -1,7 +1,10 @@
 fileFormatVersion: 2
 guid: 2d65f810135b9c149a49e976af6328c4
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: -7605725499847044557
+    second: CV_Emma_Sassi_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -121,7 +124,29 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: CV_Emma_Sassi_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1414
+        height: 2000
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3329c7a64f8037690800000000000000
+      internalID: -7605725499847044557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []

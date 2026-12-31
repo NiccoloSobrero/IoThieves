@@ -21,7 +21,7 @@ public class TerminalGameOverMenu : TerminalMenu
         print("Showing End Level");
         PlayerInputManager.Instance.SetContext(InputContext.Disabled);
         
-        uiDocument.rootVisualElement.style.display = DisplayStyle.Flex;
+        SetVisible(true);
         
         PrintLine($"iothieves@kali:~$ {IothievesScan}");
         PrintLine("");
@@ -39,12 +39,12 @@ public class TerminalGameOverMenu : TerminalMenu
         
         PrintLine("");
             
-        PrintLine("Click anywhere to start hacking...");
+        PrintLine("Type a command to start hacking...");
     }
 
     private void HideGameOverMenu()
     {
-        uiDocument.rootVisualElement.style.display = DisplayStyle.None;
+        SetVisible(false);
         PlayerInputManager.Instance.SetContext(InputContext.Gameplay);
     }
     

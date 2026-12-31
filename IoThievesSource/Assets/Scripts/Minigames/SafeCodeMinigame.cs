@@ -29,22 +29,8 @@ namespace Minigames
 
         #endregion
 
-        private void Awake()
-        {
-            _foundSolution = false;
-        }
-
-        private void OnEnable()
-        {
-            EventsManager.OnFoundCodePadSolution.AddListener(MarkSolutionFound);
-        }
-
-        private void OnDisable()
-        {
-            EventsManager.OnFoundCodePadSolution.RemoveListener(MarkSolutionFound);
-        }
-
-        private void MarkSolutionFound()
+        // Called directly, not through an event: this object is disabled while its window is closed
+        public void MarkSolutionFound()
         {
             _foundSolution = true;
         }

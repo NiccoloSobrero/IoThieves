@@ -22,7 +22,7 @@ public class TerminalCreditMenu : TerminalMenu
     {
         PlayerInputManager.Instance.SetContext(InputContext.Disabled);
         
-        uiDocument.rootVisualElement.style.display = DisplayStyle.Flex;
+        SetVisible(true);
         var menu = uiDocument.rootVisualElement.Q<VisualElement>("terminalMainMenu");
         menu.schedule.Execute(() =>
         {
@@ -51,13 +51,13 @@ public class TerminalCreditMenu : TerminalMenu
         
         PrintLine("");
             
-        PrintLine("Click anywhere to start hacking...");
+        PrintLine("Type a command to start hacking...");
     }
     
     private void HideCreditMenu()
     {
         ClearScrollView();
-        uiDocument.rootVisualElement.style.display = DisplayStyle.None;
+        SetVisible(false);
         PlayerInputManager.Instance.SetContext(InputContext.Gameplay);
     }
     

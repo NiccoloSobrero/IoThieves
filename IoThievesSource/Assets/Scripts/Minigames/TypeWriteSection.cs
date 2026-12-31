@@ -40,6 +40,7 @@ namespace Minigames
         private bool[] _correctAtIndex;
 
         private bool _isSelected;
+        private readonly Event _keyEvent = new();
 
         private const float BlinkTime = 1f;
         private float _blinkTimer;
@@ -94,13 +95,13 @@ namespace Minigames
                 }
             }
             
-            string input = Input.inputString;
-            if (string.IsNullOrEmpty(input))
-                return;
-
-            foreach (char c in input)
+            // Not Keyboard.onTextInput: in web builds it does not report Backspace and Enter
+            while (Event.PopEvent(_keyEvent))
             {
-                if (c == '\b')
+                if (_keyEvent.rawType != EventType.KeyDown) continue;
+
+                char c = _keyEvent.character;
+                if (_keyEvent.keyCode == KeyCode.Backspace)
                 {
                     HandleBackspace();
                 }
@@ -108,7 +109,7 @@ namespace Minigames
                 {
                     HandleChar('\n');
                 }
-                else
+                else if (!char.IsControl(c))
                 {
                     HandleChar(c);
                 }

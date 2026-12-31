@@ -1,6 +1,7 @@
 using Events;
 using Managers;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UIElements;
 
 public abstract class TerminalMenu : MonoBehaviour
@@ -29,7 +30,7 @@ public abstract class TerminalMenu : MonoBehaviour
     
     protected bool _hasStartedScanning = false;
     protected float _scannerTimer = 0f;
-    protected float[] _scanCharTypingDelay = { 0.1f, 0.3f }; // was 0.1f ; 1f
+    protected float[] _scanCharTypingDelay = { 0.07f, 0.2f }; // was 0.1f ; 1f
     protected int _scanIndex = 0;
     protected string _scannerInput = null;
     
@@ -54,7 +55,7 @@ public abstract class TerminalMenu : MonoBehaviour
         
         root.focusable = true;
         root.tabIndex = 0;
-        root.Focus();
+        TakeKeyboard();
 
         root.RegisterCallback<PointerDownEvent>(_ => root.Focus());
         
@@ -70,6 +71,34 @@ public abstract class TerminalMenu : MonoBehaviour
     }
     
     protected virtual void OnMenuEnabled() { }
+
+    protected void SetVisible(bool visible)
+    {
+        uiDocument.rootVisualElement.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+
+        if (visible)
+        {
+            TakeKeyboard();
+        }
+        else if (EventSystem.current != null)
+        {
+            // Otherwise the hidden terminal keeps receiving the keys
+            EventSystem.current.SetSelectedGameObject(null);
+        }
+    }
+
+    private void TakeKeyboard()
+    {
+        var root = uiDocument.rootVisualElement;
+
+        // Scheduled, because focus only works once the menu is shown and the EventSystem has started.
+        // Blur first, because focusing an element that already has focus does nothing.
+        root.schedule.Execute(() =>
+        {
+            root.Blur();
+            root.Focus();
+        });
+    }
 
     protected void Update()
     {
@@ -161,6 +190,9 @@ public abstract class TerminalMenu : MonoBehaviour
     
     protected void UpdateCaretPosition()
     {
+        // A command such as "start" may have just closed this menu
+        if (_inputLabel.panel == null) return;
+
         string beforeCaret =
             _caretIndex > 0
                 ? _currentInput.Substring(0, _caretIndex)

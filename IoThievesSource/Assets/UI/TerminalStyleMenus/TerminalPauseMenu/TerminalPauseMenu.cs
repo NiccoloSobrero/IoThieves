@@ -80,7 +80,7 @@ public class TerminalPauseMenu : TerminalMenu
         print("Showing Pause Menu");
         PlayerInputManager.Instance.SetContext(InputContext.Disabled);
         
-        uiDocument.rootVisualElement.style.display = DisplayStyle.Flex;
+        SetVisible(true);
         
         PrintLine("");
         PrintLine("IoThieves v0.1.2");
@@ -99,13 +99,13 @@ public class TerminalPauseMenu : TerminalMenu
         
         PrintLine("");
             
-        PrintLine("Click anywhere to start hacking...");
+        PrintLine("Type a command to start hacking...");
     }
     
     private void HidePauseMenu()
     {
         ClearScrollView();
-        uiDocument.rootVisualElement.style.display = DisplayStyle.None;
+        SetVisible(false);
         PlayerInputManager.Instance.SetContext(InputContext.Gameplay);
     }
 

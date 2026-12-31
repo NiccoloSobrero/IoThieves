@@ -38,14 +38,6 @@ namespace YourNamespaceHere
             SetMaterialOffsets();
         }
 
-        private void Update()
-        {
-            if (Input.GetKeyDown(KeyCode.Space))
-            {
-                SetMaterialOffsets();
-            }
-        }
-
         private void OrganizeRobotParts()
         {
             Transform parent = this.gameObject.transform;

@@ -150,7 +150,7 @@ namespace Managers
 
         private void OnPointerClick(InputAction.CallbackContext context)
         {
-            EventsManager.OnPointerClickInWorld?.Invoke(Input.mousePosition);
+            EventsManager.OnPointerClickInWorld?.Invoke(Mouse.current.position.ReadValue());
         }
         
         private void ThrowDistraction(InputAction.CallbackContext context)

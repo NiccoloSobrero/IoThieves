@@ -1,5 +1,6 @@
 ﻿using Events;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Interactables.ThrowableDistraction
 {
@@ -128,7 +129,7 @@ namespace Interactables.ThrowableDistraction
 
         private void UpdateAimDirection()
         {
-            Ray ray = cam.ScreenPointToRay(Input.mousePosition);
+            Ray ray = cam.ScreenPointToRay(Mouse.current.position.ReadValue());
 
             if (_ground.Raycast(ray, out float enter))
             {

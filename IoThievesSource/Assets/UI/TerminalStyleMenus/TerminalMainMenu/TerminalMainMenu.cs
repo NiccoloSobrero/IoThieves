@@ -11,7 +11,7 @@ public class TerminalMainMenu : TerminalMenu
     private Label _loadingLabel;
     private float _loadingProgress = 0f;
     private int _loadingBarLength = 20;
-    private float _loadingSpeed = 0.3f;
+    private float _loadingSpeed = 0.5f;
 
     protected override void OnMenuEnabled()
     {
@@ -150,7 +150,7 @@ public class TerminalMainMenu : TerminalMenu
             
         PrintLine("");
             
-        PrintLine("Click anywhere and start typing the commands above..."); //"Click anywhere to start hacking..."
+        PrintLine("Start typing the commands above..."); //"Click anywhere to start hacking..."
     }
 
     private void UpdateLoadingBarText()
